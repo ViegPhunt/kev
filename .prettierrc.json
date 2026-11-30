@@ -1,0 +1,11 @@
+{
+	"tabWidth": 4,
+	"useTabs": true,
+	"plugins": ["prettier-plugin-astro"],
+	"overrides": [
+		{
+			"files": ["*.yml", "*.yaml"],
+			"options": { "useTabs": false }
+		}
+	]
+}

@@ -1,0 +1,21 @@
+{
+	"name": "viegphunt-kev",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "node scripts/build-data.mjs && astro dev",
+		"build": "node scripts/build-data.mjs && astro build",
+		"preview": "astro preview",
+		"update-data": "node scripts/update-data.mjs",
+		"format": "prettier --write README.md package.json package-lock.json astro.config.mjs tsconfig.json .prettierrc.json scripts src .github data/catalog.json"
+	},
+	"dependencies": {
+		"@fontsource-variable/geist": "^5.3.0",
+		"@fontsource-variable/jetbrains-mono": "^5.3.0",
+		"astro": "^7.4.13"
+	},
+	"devDependencies": {
+		"prettier": "^3.6.2",
+		"prettier-plugin-astro": "^0.14.1"
+	}
+}

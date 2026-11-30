@@ -1,0 +1,106 @@
+---
+import "@fontsource-variable/geist";
+import "@fontsource-variable/jetbrains-mono";
+import "../styles/site.css";
+---
+
+<!doctype html>
+<html lang="vi">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta
+			name="description"
+			content="Tra cứu thông tin KEV và các CVE được nhắc trong mô tả."
+		/>
+		<meta name="theme-color" content="#1b1917" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<title>KEV Lookup — ViegPhunt</title>
+	</head>
+	<body>
+		<header class="site-header">
+			<div class="shell header-inner">
+				<a class="wordmark" href="/" aria-label="ViegPhunt KEV Lookup"
+					><span class="wordmark-mark">V<span>.</span></span><span
+						>ViegPhunt <span class="wordmark-divider">/</span> KEV</span
+					></a
+				>
+				<div class="header-actions">
+					<span class="header-label">THREAT INTELLIGENCE TOOL</span
+					><button
+						id="theme-toggle"
+						class="theme-toggle"
+						type="button"
+						aria-label="Đổi giao diện sáng tối">◐</button
+					>
+				</div>
+			</div>
+		</header>
+
+		<main class="shell">
+			<section class="search-section" aria-labelledby="page-title">
+				<p class="eyebrow">
+					<span class="eyebrow-line"></span> VULNERABILITY INTELLIGENCE
+					<span class="eyebrow-index">/ 01</span>
+				</p>
+				<h1 id="page-title">Tìm trong danh mục <em>KEV.</em></h1>
+				<p class="intro-copy">
+					Nhập mã CVE để xem thông tin khai thác đã biết và các CVE
+					được nhắc cùng trong mô tả.
+				</p>
+				<form id="search-form" class="search-form" role="search">
+					<label for="cve-input">MÃ CVE</label>
+					<div class="search-control">
+						<span class="search-glyph" aria-hidden="true">⌕</span
+						><input
+							id="cve-input"
+							name="cve"
+							type="search"
+							placeholder="CVE-2026-46300"
+							autocomplete="off"
+							spellcheck="false"
+							required
+							aria-describedby="search-hint"
+						/><button type="submit">Tra cứu</button>
+					</div>
+					<div class="search-meta">
+						<p id="search-hint">
+							Ví dụ: <button
+								id="example-link"
+								class="text-button"
+								type="button">CVE-2026-46300</button
+							>
+						</p><p id="data-status">Đang chờ tra cứu</p>
+					</div>
+				</form>
+			</section>
+
+			<section
+				id="result"
+				class="result"
+				aria-live="polite"
+				aria-atomic="false"
+				hidden
+			>
+			</section>
+			<section
+				class="empty-message"
+				id="starting-note"
+				aria-label="Hướng dẫn"
+			>
+				<div class="empty-symbol" aria-hidden="true">⌕</div><p>
+					Kết quả tra cứu sẽ xuất hiện tại đây.
+				</p>
+			</section>
+		</main>
+
+		<footer class="site-footer">
+			<div class="shell footer-inner">
+				<span
+					>VIEGPHUNT <span class="footer-slash">/</span> KEV LOOKUP</span
+				><span>Search. Connect. Investigate.</span>
+			</div>
+		</footer>
+		<script src="../scripts/app.ts"></script>
+	</body>
+</html>
