@@ -1,38 +1,6 @@
----
-import email from "../../icons/social/email.svg?raw";
-import github from "../../icons/social/github.svg?raw";
-import telegram from "../../icons/social/telegram.svg?raw";
-import facebook from "../../icons/social/facebook.svg?raw";
-import rss from "../../icons/social/rss.svg?raw";
-
-const links = [
-	{ href: "mailto:phungquocvietattt@gmail.com", label: "Email", icon: email },
-	{ href: "https://github.com/ViegPhunt", label: "GitHub", icon: github },
-	{ href: "https://t.me/viegphunt", label: "Telegram", icon: telegram },
-	{
-		href: "https://www.facebook.com/phung.viet.68",
-		label: "Facebook",
-		icon: facebook,
-	},
-	{ href: "https://viegphunt.me/rss.xml", label: "RSS feed", icon: rss },
-];
----
-
-<footer class="site-footer">
-	<div class="footer-inner">
-		<div>Designed &amp; Built by <strong>ViegPhunt</strong></div>
-		<div class="footer-links">
-			{
-				links.map((link) => (
-					<a
-						href={link.href}
-						target="_blank"
-						rel="noopener noreferrer"
-						aria-label={link.label}
-						set:html={link.icon}
-					/>
-				))
-			}
-		</div>
+<footer class="mt-auto w-full border-0 border-t border-solid border-line bg-background text-muted">
+	<div class="mx-auto flex w-[min(1180px,calc(100%-40px))] flex-col items-start justify-center gap-1.5 py-4 text-xs max-[620px]:w-[calc(100%-24px)] min-[621px]:min-h-[74px] min-[621px]:flex-row min-[621px]:items-center min-[621px]:justify-between min-[621px]:gap-5 min-[621px]:py-0">
+		<p class="m-0">Reference <a class="text-accent underline underline-offset-[3px] hover:decoration-2" href="https://github.com/cisagov/kev-data" target="_blank" rel="noopener noreferrer">CISA KEV repository</a></p>
+		<p id="refreshed" class="m-0">Not yet refreshed</p>
 	</div>
 </footer>

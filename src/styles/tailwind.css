@@ -1,0 +1,12 @@
+@tailwind utilities;
+
+[hidden] { display: none !important; }
+
+body {
+	padding-top: 80px;
+}
+
+.page-shell {
+	width: min(1200px, calc(100% - 2 * clamp(1rem, 2.5vw, 2rem)));
+	margin-inline: auto;
+}

@@ -1,125 +1,20 @@
 ---
 import ThemeToggle from "./ThemeToggle.astro";
-
-const navLinks = [
-	{ href: "https://viegphunt.me/", label: "Home" },
-	{ href: "https://viegphunt.me/projects/", label: "Projects" },
-	{ href: "https://viegphunt.me/blog/", label: "Blog" },
-	{ href: "https://viegphunt.me/about/", label: "About Me" },
-];
 ---
 
-<header class="site-header">
-	<div class="header-inner">
-		<a href="https://viegphunt.me/" class="site-wordmark" data-logo-scramble
-			>ViegPhunt</a
+<header class="fixed inset-x-0 top-0 z-[var(--z-header)] w-full border-0 border-b border-solid border-border bg-background font-mono text-text lg:shadow-xl">
+	<div class="page-shell flex h-header items-center justify-between">
+		<a
+			href="https://viegphunt.me/"
+			class="flex h-11 shrink-0 items-center rounded-lg text-2xl font-bold tracking-[-0.16px] text-text no-underline [text-rendering:optimizeLegibility]"
+			data-logo-scramble>ViegPhunt</a
 		>
-		<div class="header-right">
-			<nav class="desktop-nav" aria-label="Primary navigation">
-				{navLinks.map((link) => <a href={link.href}>{link.label}</a>)}
-			</nav>
-			<div class="header-actions">
-				<button
-					type="button"
-					class="header-icon-button"
-					data-search-focus
-					aria-label="Search CVE"
-					title="Search CVE"
-				>
-					<svg viewBox="0 0 24 24" aria-hidden="true"
-						><circle
-							cx="10.8"
-							cy="10.8"
-							r="6.8"
-							fill="none"
-							stroke="currentColor"
-							stroke-width="2.5"></circle><path
-							d="m16 16 5 5"
-							fill="none"
-							stroke="currentColor"
-							stroke-width="2.5"
-							stroke-linecap="round"></path></svg
-					>
-				</button>
-				<ThemeToggle />
-				<button
-					type="button"
-					class="header-icon-button menu-button"
-					data-menu-toggle
-					data-open="false"
-					aria-label="Toggle menu"
-					aria-controls="mobile-menu"
-					aria-expanded="false"
-				>
-					<svg
-						class="menu-open-icon"
-						viewBox="0 0 24 24"
-						aria-hidden="true"
-						><path
-							d="M4 6h16M4 12h16M4 18h16"
-							fill="none"
-							stroke="currentColor"
-							stroke-width="2.5"
-							stroke-linecap="round"></path></svg
-					>
-					<svg
-						class="menu-close-icon"
-						viewBox="0 0 24 24"
-						aria-hidden="true"
-						><path
-							d="M5 5l14 14M19 5 5 19"
-							fill="none"
-							stroke="currentColor"
-							stroke-width="2.5"
-							stroke-linecap="round"></path></svg
-					>
-				</button>
-			</div>
-		</div>
+		<ThemeToggle />
 	</div>
-	<nav
-		id="mobile-menu"
-		class="mobile-menu"
-		data-open="false"
-		inert
-		aria-label="Primary navigation"
-	>
-		{navLinks.map((link) => <a href={link.href}>{link.label}</a>)}
-	</nav>
 </header>
 
 <script>
 	import { scramble } from "../../lib/scramble";
-
-	const menu = document.querySelector<HTMLElement>("#mobile-menu");
-	const menuButton =
-		document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
-	function setMenu(open: boolean): void {
-		if (!menu || !menuButton) return;
-		if (!open && menu.contains(document.activeElement))
-			menuButton.focus({ preventScroll: true });
-		menu.dataset.open = String(open);
-		menu.inert = !open;
-		menuButton.dataset.open = String(open);
-		menuButton.setAttribute("aria-expanded", String(open));
-	}
-
-	document.addEventListener("click", (event) => {
-		const target = event.target as Element;
-		if (target.closest("[data-search-focus]"))
-			document.querySelector<HTMLInputElement>("#cve-input")?.focus();
-		if (target.closest("[data-menu-toggle]"))
-			setMenu(menu?.dataset.open !== "true");
-		else if (
-			menu?.dataset.open === "true" &&
-			(!menu.contains(target) || target.closest("#mobile-menu a"))
-		)
-			setMenu(false);
-	});
-	document.addEventListener("keydown", (event) => {
-		if (event.key === "Escape" && menu?.dataset.open === "true")
-			setMenu(false);
-	});
 
 	const logo = document.querySelector<HTMLElement>("[data-logo-scramble]");
 	if (logo) {
