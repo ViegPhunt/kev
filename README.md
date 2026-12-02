@@ -14,6 +14,18 @@ npm run format
 
 `data/catalog.json` is the last known good snapshot. `npm run build` validates and compacts it into `public/catalog.json` before Astro builds the site. To refresh manually, run `npm run update-data`; this fetches the CISA feed and replaces the snapshot only after validation.
 
+## Site structure
+
+The shared site chrome follows the folder structure of `viegphunt.me`:
+
+- `src/components/layout/`: header, footer, and theme toggle.
+- `src/icons/social/`: footer icons.
+- `src/lib/`: theme, scrollbar, and wordmark behavior.
+- `src/styles/globals.css`: shared colors and site chrome; `site.css`: KEV page styles.
+- `src/pages/index.astro`: the single page and its document shell. No separate base layout is needed.
+
+The two repositories build independently. When the main site's shared styles or components change, copy the corresponding updates here and adapt links to the subdomain.
+
 ## Deployment
 
 The GitHub Actions workflow runs on pushes to `main`, hourly, or by manual dispatch. It refreshes the snapshot, builds, and deploys to GitHub Pages. Set the repository's Pages source to **GitHub Actions** and its custom domain to `kev.viegphunt.me`. At your DNS provider, create `CNAME kev → viegphunt.github.io`.

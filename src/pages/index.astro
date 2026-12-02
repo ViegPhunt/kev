@@ -2,6 +2,11 @@
 import "@fontsource-variable/geist";
 import "@fontsource-variable/jetbrains-mono";
 import "../styles/site.css";
+import "../styles/globals.css";
+import "overlayscrollbars/overlayscrollbars.css";
+import Header from "../components/layout/Header.astro";
+import Footer from "../components/layout/Footer.astro";
+import { THEME_COLORS, THEME_STORAGE_KEY } from "../lib/theme";
 ---
 
 <!doctype html>
@@ -14,30 +19,43 @@ import "../styles/site.css";
 			content="Tra cứu thông tin KEV và các CVE được nhắc trong mô tả."
 		/>
 		<meta name="theme-color" content="#1b1917" />
+		<script
+			is:inline
+			define:vars={{
+				storageKey: THEME_STORAGE_KEY,
+				themeColors: THEME_COLORS,
+			}}
+		>
+			let theme = null;
+			try {
+				theme = localStorage.getItem(storageKey);
+				if (theme === null) {
+					theme = localStorage.getItem("viegphunt-kev-theme");
+					if (theme === "light" || theme === "dark")
+						localStorage.setItem(storageKey, theme);
+				}
+			} catch {}
+			if (theme !== "light" && theme !== "dark")
+				theme = matchMedia("(prefers-color-scheme: light)").matches
+					? "light"
+					: "dark";
+			document.documentElement.classList.toggle(
+				"light",
+				theme === "light",
+			);
+			document.documentElement.dataset.theme = theme;
+			document
+				.querySelector('meta[name="theme-color"]')
+				?.setAttribute("content", themeColors[theme]);
+		</script>
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<title>KEV Lookup — ViegPhunt</title>
 	</head>
 	<body>
-		<header class="site-header">
-			<div class="shell header-inner">
-				<a class="wordmark" href="/" aria-label="ViegPhunt KEV Lookup"
-					><span class="wordmark-mark">V<span>.</span></span><span
-						>ViegPhunt <span class="wordmark-divider">/</span> KEV</span
-					></a
-				>
-				<div class="header-actions">
-					<span class="header-label">THREAT INTELLIGENCE TOOL</span
-					><button
-						id="theme-toggle"
-						class="theme-toggle"
-						type="button"
-						aria-label="Đổi giao diện sáng tối">◐</button
-					>
-				</div>
-			</div>
-		</header>
+		<a href="#main-content" class="skip-link">Skip to content</a>
+		<Header />
 
-		<main class="shell">
+		<main id="main-content" class="shell">
 			<section class="search-section" aria-labelledby="page-title">
 				<p class="eyebrow">
 					<span class="eyebrow-line"></span> VULNERABILITY INTELLIGENCE
@@ -94,13 +112,10 @@ import "../styles/site.css";
 			</section>
 		</main>
 
-		<footer class="site-footer">
-			<div class="shell footer-inner">
-				<span
-					>VIEGPHUNT <span class="footer-slash">/</span> KEV LOOKUP</span
-				><span>Search. Connect. Investigate.</span>
-			</div>
-		</footer>
+		<Footer />
 		<script src="../scripts/app.ts"></script>
+		<script>
+			import "../lib/scrollbar";
+		</script>
 	</body>
 </html>

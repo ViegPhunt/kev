@@ -22,8 +22,7 @@ const form = document.querySelector<HTMLFormElement>("#search-form")!;
 const input = document.querySelector<HTMLInputElement>("#cve-input")!;
 const result = document.querySelector<HTMLElement>("#result")!;
 const startingNote = document.querySelector<HTMLElement>("#starting-note")!;
-const status = document.querySelector<HTMLElement>("#data-status")!;
-const themeToggle = document.querySelector<HTMLButtonElement>("#theme-toggle")!;
+const dataStatus = document.querySelector<HTMLElement>("#data-status")!;
 let catalogPromise: Promise<Catalog> | null = null;
 
 function element<K extends keyof HTMLElementTagNameMap>(
@@ -194,7 +193,7 @@ async function search(raw: string): Promise<void> {
 	showMessage("Đang tra cứu…", "Đang tải danh mục KEV.");
 	try {
 		const catalog = await loadCatalog();
-		status.textContent = `Dữ liệu phát hành: ${date(catalog.dateReleased)} · ${catalog.count.toLocaleString("vi-VN")} bản ghi`;
+		dataStatus.textContent = `Dữ liệu phát hành: ${date(catalog.dateReleased)} · ${catalog.count.toLocaleString("vi-VN")} bản ghi`;
 		const entry = catalog.vulnerabilities.find((item) => item.cveID === id);
 		if (entry) render(entry, catalog);
 		else
@@ -231,38 +230,5 @@ window.addEventListener("popstate", () => {
 	}
 });
 
-function setTheme(theme: "light" | "dark"): void {
-	document.documentElement.dataset.theme = theme;
-	themeToggle.textContent = theme === "dark" ? "☼" : "☾";
-	themeToggle.setAttribute(
-		"aria-label",
-		theme === "dark"
-			? "Chuyển sang giao diện sáng"
-			: "Chuyển sang giao diện tối",
-	);
-	try {
-		localStorage.setItem("viegphunt-kev-theme", theme);
-	} catch {
-		/* storage unavailable */
-	}
-}
-let saved: string | null = null;
-try {
-	saved = localStorage.getItem("viegphunt-kev-theme");
-} catch {
-	/* storage unavailable */
-}
-setTheme(
-	saved === "light" || saved === "dark"
-		? saved
-		: matchMedia("(prefers-color-scheme: light)").matches
-			? "light"
-			: "dark",
-);
-themeToggle.addEventListener("click", () =>
-	setTheme(
-		document.documentElement.dataset.theme === "dark" ? "light" : "dark",
-	),
-);
 const initial = new URLSearchParams(location.search).get("cve");
 if (initial) void search(initial);

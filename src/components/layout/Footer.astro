@@ -1,0 +1,38 @@
+---
+import email from "../../icons/social/email.svg?raw";
+import github from "../../icons/social/github.svg?raw";
+import telegram from "../../icons/social/telegram.svg?raw";
+import facebook from "../../icons/social/facebook.svg?raw";
+import rss from "../../icons/social/rss.svg?raw";
+
+const links = [
+	{ href: "mailto:phungquocvietattt@gmail.com", label: "Email", icon: email },
+	{ href: "https://github.com/ViegPhunt", label: "GitHub", icon: github },
+	{ href: "https://t.me/viegphunt", label: "Telegram", icon: telegram },
+	{
+		href: "https://www.facebook.com/phung.viet.68",
+		label: "Facebook",
+		icon: facebook,
+	},
+	{ href: "https://viegphunt.me/rss.xml", label: "RSS feed", icon: rss },
+];
+---
+
+<footer class="site-footer">
+	<div class="footer-inner">
+		<div>Designed &amp; Built by <strong>ViegPhunt</strong></div>
+		<div class="footer-links">
+			{
+				links.map((link) => (
+					<a
+						href={link.href}
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label={link.label}
+						set:html={link.icon}
+					/>
+				))
+			}
+		</div>
+	</div>
+</footer>
