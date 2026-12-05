@@ -1,7 +1,8 @@
+<!-- Sun and moon artwork from Font Awesome Free (CC BY 4.0, https://fontawesome.com/license/free). -->
 <button
 	type="button"
 	data-theme-toggle
-	class="flex size-11 items-center justify-center border-0 bg-transparent p-0 text-text transition-transform duration-300 ease-in-out hover:scale-[115%] hover:rotate-12"
+	class="flex size-11 items-center justify-center border-0 bg-transparent p-0 text-text transition-transform duration-300 ease-in-out [@media(hover:hover)]:hover:[transform:rotate(12deg)_scale(1.15)]"
 	aria-label="Toggle theme"
 >
 	<svg
@@ -15,11 +16,11 @@
 	>
 	<svg
 		class="hidden size-6 [.light_&]:block"
-		viewBox="0 0 24 24"
+		viewBox="0 0 640 640"
 		aria-hidden="true"
 		><path
 			fill="currentColor"
-			d="M12 2a10 10 0 1 0 10 10 7 7 0 0 1-10-10Z"></path></svg
+			d="M320 64C178.6 64 64 178.6 64 320s114.6 256 256 256c68.8 0 131.3-27.2 177.3-71.4c7.3-7 9.4-17.9 5.3-27.1s-13.7-14.9-23.8-14.1c-4.9.4-9.8.6-14.8.6c-101.6 0-184-82.4-184-184c0-72.1 41.5-134.6 102.1-164.8c9.1-4.5 14.3-14.3 13.1-24.4s-8.6-18.3-18.5-20.5C358.4 66.2 339.4 64 320 64"></path></svg
 	>
 </button>
 
@@ -33,6 +34,7 @@
 		);
 		if (!button) return;
 		const root = document.documentElement;
+		if (root.hasAttribute("data-theme-switching")) return;
 		const next = root.classList.contains("light") ? "dark" : "light";
 		const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 		if (!document.startViewTransition || reduced) {
@@ -52,29 +54,18 @@
 			Math.max(x, innerWidth - x),
 			Math.max(y, innerHeight - y),
 		);
+		root.style.setProperty("--theme-reveal-center", `${x}px ${y}px`);
+		root.style.setProperty("--theme-reveal-radius", `${radius}px`);
 		root.setAttribute("data-theme-switching", "");
 		const transition = document.startViewTransition(() =>
 			chooseTheme(next),
 		);
-		transition.ready
-			.then(() => {
-				root.animate(
-					{
-						clipPath: [
-							`circle(0px at ${x}px ${y}px)`,
-							`circle(${radius}px at ${x}px ${y}px)`,
-						],
-					},
-					{
-						duration: 450,
-						easing: "cubic-bezier(0.4, 0, 0.2, 1)",
-						pseudoElement: "::view-transition-new(root)",
-					},
-				);
-			})
-			.catch(() => {});
-		transition.finished.finally(() =>
-			root.removeAttribute("data-theme-switching"),
-		);
+		// The browser can skip the animation while still applying the theme.
+		void transition.ready.catch(() => {});
+		void transition.finished.then(() => {
+			root.removeAttribute("data-theme-switching");
+			root.style.removeProperty("--theme-reveal-center");
+			root.style.removeProperty("--theme-reveal-radius");
+		});
 	});
 </script>
