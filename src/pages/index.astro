@@ -10,13 +10,13 @@ import { THEME_COLORS, THEME_STORAGE_KEY } from "../lib/theme";
 ---
 
 <!doctype html>
-<html lang="vi">
+<html lang="en">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta
 			name="description"
-			content="Tra cứu thông tin KEV và các CVE được nhắc trong mô tả."
+			content="Look up KEV records and the CVEs mentioned in their descriptions."
 		/>
 		<meta name="theme-color" content="#1b1917" />
 		<script
@@ -61,7 +61,7 @@ import { THEME_COLORS, THEME_STORAGE_KEY } from "../lib/theme";
 					<h1 id="page-title" class="m-0 text-[2rem] font-bold leading-[1.1] tracking-[-0.03em] text-text [text-rendering:optimizeLegibility] [text-wrap:balance] lg:text-[2.5rem]"><em class="not-italic text-accent">KEV</em> check</h1>
 				</div>
 				<form id="search-form" role="search" novalidate>
-					<label for="cve-input" class="mb-3 block font-mono text-sm font-bold uppercase tracking-[0.1em] text-muted">NHẬP MÃ CVE</label>
+					<label for="cve-input" class="mb-3 block font-mono text-sm font-bold uppercase tracking-[0.1em] text-muted">ENTER CVE IDS</label>
 					<div class="relative flex h-[55px] items-center rounded-xl border border-solid border-border bg-surface shadow-[0_18px_44px_-32px_var(--color-shadow)]">
 						<svg class="pointer-events-none absolute left-6 size-[22px] text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" /></svg
 						><input
@@ -72,11 +72,11 @@ import { THEME_COLORS, THEME_STORAGE_KEY } from "../lib/theme";
 							placeholder="CVE-YYYY-NNNN"
 							autocomplete="off"
 							spellcheck="false"
-						/><button type="submit" class="mr-1 h-11 shrink-0 rounded-lg border-0 bg-accent px-3 font-bold text-background hover:brightness-110 min-[501px]:px-4">Tra cứu</button>
+						/><button type="submit" class="mr-1 h-11 shrink-0 rounded-lg border-0 bg-accent px-3 font-bold text-background hover:brightness-110 min-[501px]:px-4">Search</button>
 					</div>
 					<div class="flex flex-col justify-between gap-x-4 text-sm leading-relaxed text-muted min-[761px]:flex-row">
-						<p class="my-1.5">Nhiều CVE: ngăn cách bằng dấu phẩy "," hoặc dấu cách " ".</p>
-						<p id="data-status" class="my-1.5">Đang chờ tra cứu</p>
+						<p class="my-1.5">Separate multiple CVE IDs with commas or spaces.</p>
+						<p id="data-status" class="my-1.5">Loading the KEV catalog…</p>
 					</div>
 				</form>
 			</section>
@@ -92,10 +92,10 @@ import { THEME_COLORS, THEME_STORAGE_KEY } from "../lib/theme";
 			<section
 				class="flex min-h-[180px] flex-col items-center justify-center border-0 border-t border-solid border-line text-muted"
 				id="starting-note"
-				aria-label="Hướng dẫn"
+				aria-label="Search instructions"
 			>
-				<div class="text-[2.3rem] leading-none text-accent" aria-hidden="true">⌕</div><p>
-					Kết quả hiển thị tại đây.
+				<div class="text-[2.3rem] leading-none text-accent" aria-hidden="true">⌕</div><p class="select-none opacity-75">
+					Search results will appear here.
 				</p>
 			</section>
 		</main>
