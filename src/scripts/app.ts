@@ -48,9 +48,11 @@ function section(title: string, text: string): HTMLElement {
 }
 function renderNotes(text: string): HTMLDetailsElement {
 	const notes = element("details");
+	const summary = element("summary", "notes-summary cursor-pointer text-lg font-bold tracking-[-0.03em]");
+	summary.append(element("span", "notes-icon"), document.createTextNode("Additional Notes"));
 	const content = element("div", "mt-3 space-y-2 whitespace-pre-wrap break-words");
 	notes.append(
-		element("summary", "cursor-pointer text-lg font-bold tracking-[-0.03em]", "Notes"),
+		summary,
 		content,
 	);
 	let offset = 0;

@@ -10,3 +10,50 @@ body {
 	width: min(1200px, calc(100% - 2 * clamp(1rem, 2.5vw, 2rem)));
 	margin-inline: auto;
 }
+
+.notes-summary {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	list-style: none;
+}
+
+.notes-summary::-webkit-details-marker {
+	display: none;
+}
+
+.notes-icon {
+	position: relative;
+	width: 1rem;
+	height: 1rem;
+	flex: none;
+}
+
+.notes-icon::before,
+.notes-icon::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 0.8rem;
+	height: 2px;
+	border-radius: 1px;
+	background: currentColor;
+	transform: translate(-50%, -50%);
+}
+
+.notes-icon::after {
+	transform: translate(-50%, -50%) rotate(90deg);
+	transition: transform 180ms ease, opacity 180ms ease;
+}
+
+details[open] > .notes-summary .notes-icon::after {
+	transform: translate(-50%, -50%) rotate(90deg) scaleX(0);
+	opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.notes-icon::after {
+		transition: none;
+	}
+}
