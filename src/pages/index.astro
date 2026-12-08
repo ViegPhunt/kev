@@ -6,6 +6,8 @@ import "../styles/tailwind.css";
 import "overlayscrollbars/overlayscrollbars.css";
 import Header from "../components/layout/Header.astro";
 import Footer from "../components/layout/Footer.astro";
+import catalog from "../../data/catalog.json";
+import { formatCatalogStatus } from "../lib/catalog-format";
 import { THEME_COLORS, THEME_STORAGE_KEY } from "../lib/theme";
 ---
 
@@ -76,7 +78,7 @@ import { THEME_COLORS, THEME_STORAGE_KEY } from "../lib/theme";
 					</div>
 					<div class="flex flex-col justify-between gap-x-4 text-sm leading-relaxed text-muted min-[761px]:flex-row">
 						<p class="my-1.5">Separate multiple CVE IDs with commas or spaces.</p>
-						<p id="data-status" class="my-1.5">Loading the KEV catalog…</p>
+						<p id="data-status" class="my-1.5">{formatCatalogStatus(catalog)}</p>
 					</div>
 				</form>
 			</section>

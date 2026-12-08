@@ -1,3 +1,5 @@
+import { formatCatalogStatus, formatDate } from "../lib/catalog-format";
+
 type Entry = {
 	cveID: string;
 	vendorProject: string;
@@ -84,18 +86,6 @@ function fact(label: string, value: string, tone = ""): HTMLElement {
 	);
 	return box;
 }
-function date(value: string): string {
-	if (!value) return "Unknown";
-	const parsed = new Date(`${value.slice(0, 10)}T00:00:00Z`);
-	return Number.isNaN(parsed.getTime())
-		? value
-		: new Intl.DateTimeFormat("en-GB", {
-				day: "2-digit",
-				month: "2-digit",
-				year: "numeric",
-				timeZone: "UTC",
-			}).format(parsed);
-}
 function loadCatalog(): Promise<Catalog> {
 	if (!catalogPromise)
 		catalogPromise = fetch("/catalog.json")
@@ -108,7 +98,7 @@ function loadCatalog(): Promise<Catalog> {
 			})
 			.then((catalog) => {
 				refreshed.textContent = `Refreshed ${new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}`;
-				dataStatus.textContent = `Released ${date(catalog.dateReleased)} - ${catalog.count.toLocaleString("en-GB")} records`;
+				dataStatus.textContent = formatCatalogStatus(catalog);
 				return catalog;
 			})
 			.catch((error) => {
@@ -158,8 +148,8 @@ function render(entry: Entry): HTMLElement {
 
 	const facts = element("div", "grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-solid border-line bg-line min-[761px]:grid-cols-4");
 	facts.append(
-		fact("DATE ADDED", date(entry.dateAdded)),
-		fact("DUE DATE", date(entry.dueDate)),
+		fact("DATE ADDED", formatDate(entry.dateAdded)),
+		fact("DUE DATE", formatDate(entry.dueDate)),
 		fact(
 			"RANSOMWARE",
 			entry.knownRansomwareCampaignUse || "Unknown",
