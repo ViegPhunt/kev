@@ -12,7 +12,7 @@ export default {
 				sans: ['Geist Variable', 'system-ui', 'sans-serif'],
 				mono: ['JetBrains Mono Variable', 'monospace'],
 			},
-			spacing: { header: '80px', footer: '130px' },
+			spacing: { header: '80px' },
 			colors: {
 				background: withAlpha('--color-background'),
 				surface: withAlpha('--surface'),

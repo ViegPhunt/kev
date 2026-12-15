@@ -25,7 +25,6 @@ const input = document.querySelector<HTMLInputElement>("#cve-input")!;
 const result = document.querySelector<HTMLElement>("#result")!;
 const startingNote = document.querySelector<HTMLElement>("#starting-note")!;
 const dataStatus = document.querySelector<HTMLElement>("#data-status")!;
-const refreshed = document.querySelector<HTMLElement>("#refreshed")!;
 let catalogPromise: Promise<Catalog> | null = null;
 let activeSearch = 0;
 const CVE_PATTERN = /^CVE-\d{4}-\d{4,19}$/;
@@ -97,13 +96,11 @@ function loadCatalog(): Promise<Catalog> {
 				return response.json() as Promise<Catalog>;
 			})
 			.then((catalog) => {
-				refreshed.textContent = `Refreshed ${new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}`;
 				dataStatus.textContent = formatCatalogStatus(catalog);
 				return catalog;
 			})
 			.catch((error) => {
 				catalogPromise = null;
-				refreshed.textContent = "Refresh failed";
 				dataStatus.textContent = "Could not load the KEV catalog";
 				throw error;
 			});

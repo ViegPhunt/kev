@@ -5,7 +5,6 @@ import "../styles/globals.css";
 import "../styles/tailwind.css";
 import "overlayscrollbars/overlayscrollbars.css";
 import Header from "../components/layout/Header.astro";
-import Footer from "../components/layout/Footer.astro";
 import catalog from "../../data/catalog.json";
 import { formatCatalogStatus } from "../lib/catalog-format";
 import { THEME_COLORS, THEME_STORAGE_KEY } from "../lib/theme";
@@ -102,7 +101,6 @@ import { THEME_COLORS, THEME_STORAGE_KEY } from "../lib/theme";
 			</section>
 		</main>
 
-		<Footer />
 		<script src="../scripts/app.ts"></script>
 		<script>
 			import "../lib/scrollbar";
